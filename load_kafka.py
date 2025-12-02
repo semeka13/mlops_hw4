@@ -4,7 +4,6 @@ import pandas as pd
 import time
 import traceback
 
-
 KAFKA_BROKER = 'localhost:9092'
 TOPIC_NAME = 'transactions_topic'
 

@@ -22,3 +22,12 @@ clickhouse_data/
 .DS_Store
 Thumbs.db
 .env
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/venv/
+COMPONENTS_LIST.md
+IMPLEMENTATION_COMPLETE.md
+PROJECT_SUMMARY.md
+QUICK_CHECK.md
+.user.yml

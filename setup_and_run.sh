@@ -17,6 +17,11 @@ docker exec -i clickhouse clickhouse-client --user=click --password=click --mult
 echo "Tables created successfully"
 echo ""
 
+echo "Setting up transactions_db for dbt..."
+docker exec -i clickhouse clickhouse-client --user=click --password=click --multiquery < setup_transactions_db.sql
+echo "transactions_db created successfully"
+echo ""
+
 echo "Setting up python venv..."
 if [ ! -d "venv" ]; then
     echo "Creating venv Python 3.10..."
