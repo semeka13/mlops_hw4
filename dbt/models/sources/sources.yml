@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: transactions_db
+    database: transactions_db
+    schema: transactions_db
+    tables:
+      - name: transactions
+        columns:
+          - name: transaction_time
+            data_tests:
+              - not_null
+          - name: cat_id
+            data_tests:
+              - not_null
+          - name: amount
+            data_tests:
+              - not_null
+          - name: gender
+            data_tests:
+              - accepted_values:
+                  values: ['M', 'F']
+          - name: us_state
+            data_tests:
+              - not_null
+          - name: target
+            data_tests:
+              - not_null
+              - accepted_values:
+                  values: [0, 1]

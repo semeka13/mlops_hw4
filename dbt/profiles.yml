@@ -1,0 +1,13 @@
+fraud_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: clickhouse
+      schema: dbt_analytics
+      host: localhost
+      port: 8123
+      user: click
+      password: click
+      secure: false
+      driver: http
+      verify: false

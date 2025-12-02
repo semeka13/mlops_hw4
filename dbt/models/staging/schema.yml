@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    columns:
+      - name: transaction_time
+        data_tests:
+          - not_null
+      - name: transaction_date
+        data_tests:
+          - not_null
+      - name: transaction_hour
+        data_tests:
+          - not_null
+      - name: day_of_week
+        data_tests:
+          - not_null
+      - name: gender
+        data_tests:
+          - accepted_values:
+              values: ['M', 'F']
+      - name: customer_state
+        data_tests:
+          - not_null
+      - name: category_id
+        data_tests:
+          - not_null
+      - name: amount
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 30000
+              row_condition: "is_fraud = 0"
+      - name: amount_bucket
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['SMALL', 'MEDIUM', 'LARGE', 'XLARGE']
+      - name: is_fraud
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]

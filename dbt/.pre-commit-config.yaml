@@ -1,0 +1,20 @@
+repos:
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 3.2.5
+    hooks:
+      - id: sqlfluff-lint
+        args: [--dialect, clickhouse, --config, .sqlfluff]
+        files: \.(sql|sql.j2)$
+        exclude: ^(target/|dbt_packages/|logs/)
+      - id: sqlfluff-fix
+        args: [--dialect, clickhouse, --config, .sqlfluff, --force]
+        files: \.(sql|sql.j2)$
+        exclude: ^(target/|dbt_packages/|logs/)
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        files: \.(yml|yaml)$
